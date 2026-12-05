@@ -1,0 +1,42 @@
+plugins {
+    id 'net.fabricmc.fabric-loom-remap' version '1.19.6'
+}
+
+allprojects {
+    version = '1.1.0'
+    group = 'comfortablegifs'
+}
+
+def minecraftVersion = '1.21.11'
+def apiVersion = '0.141.6+1.21.11'
+def loaderVersion = '0.19.5'
+
+sourceSets.main.java.srcDir 'src/shared/java'
+sourceSets.main.resources.srcDir 'src/shared/resources'
+
+dependencies {
+    minecraft "com.mojang:minecraft:${minecraftVersion}"
+    mappings loom.officialMojangMappings()
+    modImplementation "net.fabricmc:fabric-loader:${loaderVersion}"
+    modImplementation "net.fabricmc.fabric-api:fabric-api:${apiVersion}"
+}
+
+java {
+    toolchain.languageVersion = JavaLanguageVersion.of(21)
+    withSourcesJar()
+}
+
+tasks.withType(AbstractArchiveTask).configureEach {
+    archiveVersion = "fabric-${minecraftVersion}"
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+}
+
+processResources {
+    def metadata = [version: project.version, minecraft: minecraftVersion,
+                    fabricApi: apiVersion, loader: loaderVersion, javaVersion: 21]
+    inputs.properties metadata
+    filesMatching(['fabric.mod.json', 'comfortablegifs.mixins.json']) { expand(metadata) }
+}

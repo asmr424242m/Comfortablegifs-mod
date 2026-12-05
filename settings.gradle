@@ -1,0 +1,11 @@
+pluginManagement {
+    repositories {
+        maven { url = 'https://maven.fabricmc.net/' }
+        mavenCentral()
+        gradlePluginPortal()
+    }
+}
+
+rootProject.name = 'comfortablegifs'
+include 'mc26.3'
+project(':mc26.3').projectDir = file('versions/26.3')
